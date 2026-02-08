@@ -1,55 +1,105 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- SYNC IMPACT REPORT
+Version change: 1.0.0 → 1.1.0
+Modified principles: None (new constitution based on Hackathon II - Todo App Evolution principles)
+Added sections: All sections (completely new content based on provided principles)
+Removed sections: None (this is the initial version with new content)
+Templates requiring updates: ✅ plan-template.md (constitution check section), ✅ spec-template.md (requirements section), ✅ tasks-template.md (task categorization section)
+Follow-up TODOs: None
+-->
+
+# Todo App Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Spec-Driven Development (NON-NEGOTIABLE)
+All code must be generated via Claude Code from specs, no manual coding. Every feature and implementation detail must be traced back to specifications, plans, or tasks. This ensures reproducible, auditable, and maintainable code.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### Phase-Based Evolution
+Development follows 5 sequential phases: Console → Web → Chatbot → Local K8s → Cloud. Each phase builds upon the previous one, ensuring progressive complexity and learning. No skipping phases is allowed to maintain proper architectural evolution.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Monorepo Organization
+Single repository with clear separation between frontend and backend components. This enables coordinated development, shared libraries, and simplified dependency management while maintaining clear architectural boundaries.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### Clean Code Standards
+All code must follow clean code principles: descriptive variable and function names, comprehensive docstrings, proper code structure, and maintainable architecture. Code reviews must verify adherence to these standards.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### WSL 2 for Windows Development
+All Windows developers must use WSL 2 for development commands to ensure consistent environments, tooling, and behavior across all platforms. This eliminates "works on my machine" issues.
 
-### [PRINCIPLE_6_NAME]
+### Security & Secrets Management
+Environment variables must be used for all credentials and sensitive data. No hardcoded credentials are ever allowed in the codebase. Security scanning tools must be integrated into the CI/CD pipeline.
 
+### AI-First Development
+Leverage OpenAI Agents SDK and MCP tools for building conversational interfaces. All new features should consider AI integration possibilities from the design phase, promoting intelligent automation.
 
-[PRINCIPLE__DESCRIPTION]
+### Cloud-Native Architecture
+Architecture must be designed for cloud deployment from the start: containerized with Docker, orchestrated with Kubernetes, event-driven with Kafka and Dapr. This ensures scalability and resilience.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Technology Stack by Phase
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### Phase I: Console Application
+- Python 3.13+
+- uv package manager
+- Claude Code for generation
+- Spec-Kit Plus for workflow
+- In-memory storage
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### Phase II: Web Application
+- Next.js 16+ for frontend
+- FastAPI for backend
+- SQLModel for ORM
+- Neon PostgreSQL for database
+- Better Auth with JWT for authentication
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### Phase III: Chatbot Interface
+- OpenAI ChatKit for UI
+- OpenAI Agents SDK for intelligence
+- Official MCP SDK for tool integration
+- Stateless chat endpoint design
+
+### Phase IV: Local Kubernetes
+- Docker containers
+- Minikube for local K8s
+- Helm charts for deployments
+- kubectl-ai for enhanced k8s operations
+- Kagent and Gordon for AI-assisted orchestration
+
+### Phase V: Cloud Deployment
+- Kafka (Redpanda/Strimzi) for messaging
+- Dapr for distributed app runtime
+- Cloud providers: DigitalOcean DOKS/Azure AKS/Google GKE
+- Event-driven architecture patterns
+
+## Constraints
+
+### No Manual Coding Policy
+All code changes must be generated through the spec-driven workflow. Manual coding is strictly prohibited to maintain consistency and traceability.
+
+### Sequential Phase Completion
+Phases must be completed in strict order: I → II → III → IV → V. Each phase must be fully functional before advancing to the next.
+
+### WSL 2 Requirement for Windows
+Windows users must develop exclusively within WSL 2 environment to ensure consistent development experience and tooling.
+
+### Demo Requirements
+Each phase must include a demo video under 90 seconds demonstrating the implemented features and functionality.
+
+## Success Criteria
+
+### Phase Completion
+Each phase must be completed with a fully functional application that meets all specified requirements for that phase.
+
+### Traceability
+Every feature and code change must be traceable back to specific items in specs, plans, or tasks documents.
+
+### Deployment Verification
+Applications must be successfully deployed at each phase with working functionality.
+
+### Demo Quality
+Demo videos must clearly demonstrate all implemented features and meet the 90-second requirement.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution governs all development activities for the Todo App project. All pull requests and code reviews must verify compliance with these principles. Any complexity must be justified against these guidelines. Use this constitution as the primary reference for development decisions and dispute resolution.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.1.0 | **Ratified**: 2026-02-08 | **Last Amended**: 2026-02-08
